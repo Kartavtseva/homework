@@ -1,0 +1,985 @@
+<div id="FX_ROOT">
+
+<style>
+/* Основные стили редактора - компактные для 19:6 */
+.cloud-editor {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+    color: #fff;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+.editor-container {
+    max-width: 100%;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.editor-header {
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.editor-header h1 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.editor-header p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+}
+
+/* Компактная сетка редактора */
+.editor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Панель управления - компактная */
+.controls-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.control-group {
+    margin-bottom: 0;
+}
+
+.control-title {
+    color: #82b1ff;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Компактные слайдеры */
+.slider-wrapper {
+    margin-bottom: 10px;
+}
+
+.slider-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.slider-value {
+    color: #82b1ff;
+    font-size: 0.7rem;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 1.5px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #82b1ff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Цвета - компактные */
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.color-option {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+}
+
+.color-option.active {
+    border-color: #fff;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+    transform: scale(1.1);
+}
+
+/* Панель пастельных цветов */
+.pastel-colors-panel {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pastel-colors-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.pastel-color-option {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s;
+}
+
+.pastel-color-option:hover {
+    transform: scale(1.15);
+}
+
+.pastel-color-option.active {
+    border-color: #fff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+    transform: scale(1.15);
+}
+
+/* Компактные чекбоксы */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.checkbox-item input {
+    accent-color: #82b1ff;
+    transform: scale(0.85);
+}
+
+.checkbox-item label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Компактный селект */
+select {
+    width: 100%;
+    padding: 5px 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 0.8rem;
+    outline: none;
+}
+
+/* Область превью - компактная */
+.preview-area {
+    background: 
+        linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.05) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.05) 75%);
+    background-size: 15px 15px;
+    background-position: 0 0, 0 7.5px, 7.5px -7.5px, -7.5px 0px;
+    border-radius: 8px;
+    min-height: 300px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#previewCanvas {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Панель кода - компактная */
+.code-panel {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.code-header h3 {
+    color: #fff;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.copy-btn {
+    background: #82b1ff;
+    color: #1a237e;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.copy-btn:hover {
+    background: #6a9eff;
+}
+
+.code-display {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    padding: 10px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.65rem;
+    line-height: 1.2;
+    overflow: auto;
+    color: #82b1ff;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 120px;
+}
+
+/* Компактное уведомление */
+.notification {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: #82b1ff;
+    color: #1a237e;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    z-index: 1000;
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+/* Компактные пресеты */
+.presets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.preset-btn {
+    background: rgba(130, 177, 255, 0.1);
+    border: 1px solid rgba(130, 177, 255, 0.3);
+    border-radius: 4px;
+    padding: 6px;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    font-size: 0.7rem;
+    text-align: center;
+}
+
+.preset-btn:hover {
+    background: rgba(130, 177, 255, 0.2);
+}
+
+/* Адаптация для очень узких экранов */
+@media (max-width: 768px) {
+    .editor-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .preview-area {
+        min-height: 200px;
+    }
+    
+    .pastel-colors-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+/* Оптимизация для формата 19:6 */
+@media (max-width: 600px) {
+    .cloud-editor {
+        padding: 5px;
+    }
+    
+    .editor-container {
+        padding: 10px;
+    }
+    
+    .editor-header h1 {
+        font-size: 1.2rem;
+    }
+    
+    .editor-header p {
+        font-size: 0.75rem;
+    }
+    
+    .code-display {
+        font-size: 0.6rem;
+        max-height: 100px;
+    }
+    
+    .pastel-colors-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Группировка элементов управления */
+.controls-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.controls-row .control-group {
+    margin-bottom: 0;
+}
+
+/* Цветовая палитра */
+.color-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.color-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.color-tab {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    font-size: 0.7rem;
+    flex: 1;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.color-tab.active {
+    background: rgba(130, 177, 255, 0.3);
+    border-color: #82b1ff;
+    color: #fff;
+}
+
+.color-tab:hover {
+    background: rgba(130, 177, 255, 0.2);
+}
+
+/* Кастомный цвет */
+.custom-color-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.custom-color-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+}
+
+#customColorInput {
+    width: 100%;
+    height: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+}
+
+#customColorValue {
+    font-size: 0.7rem;
+    color: #82b1ff;
+    min-width: 50px;
+}
+</style>
+
+<div class="cloud-editor">
+    <div class="editor-container">
+        <div class="editor-header">
+            <h1>☁️ Генератор дымки</h1>
+            <p>Создайте эффект дымки для Genially</p>
+        </div>
+
+        <div class="editor-grid">
+            <!-- Панель управления -->
+            <div class="controls-panel">
+                <!-- Первый ряд: плотность и внешний вид -->
+                <div class="controls-row">
+                    <div class="control-group">
+                        <div class="control-title">Плотность</div>
+                        <div class="slider-wrapper">
+                            <div class="slider-label">
+                                <span>Кол-во:</span>
+                                <span class="slider-value" id="countValue">8</span>
+                            </div>
+                            <input type="range" id="count" min="3" max="20" value="8">
+                        </div>
+                        <div class="slider-wrapper">
+                            <div class="slider-label">
+                                <span>Размер:</span>
+                                <span class="slider-value" id="sizeValue">120</span>
+                            </div>
+                            <input type="range" id="size" min="50" max="300" value="120">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-title">Цвет & прозрачность</div>
+                        
+                        <!-- Вкладки цветов -->
+                        <div class="color-tabs">
+                            <div class="color-tab active" data-tab="basic">Основные</div>
+                            <div class="color-tab" data-tab="pastel">Пастельные</div>
+                            <div class="color-tab" data-tab="custom">Свой</div>
+                        </div>
+                        
+                        <!-- Основные цвета -->
+                        <div class="color-section" id="basicColors">
+                            <div class="color-grid">
+                                <div class="color-option active" style="background:#ffffff" data-color="#ffffff"></div>
+                                <div class="color-option" style="background:#f8f8ff" data-color="#f8f8ff"></div>
+                                <div class="color-option" style="background:#f0f8ff" data-color="#f0f8ff"></div>
+                                <div class="color-option" style="background:#e6f7ff" data-color="#e6f7ff"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Пастельные цвета -->
+                        <div class="color-section" id="pastelColors" style="display: none;">
+                            <div class="pastel-colors-grid">
+                                <!-- Розовые пастельные -->
+                                <div class="pastel-color-option" style="background:#FFE6E6" data-color="#FFE6E6"></div>
+                                <div class="pastel-color-option" style="background:#FFD6E7" data-color="#FFD6E7"></div>
+                                <div class="pastel-color-option" style="background:#FFC8C8" data-color="#FFC8C8"></div>
+                                <div class="pastel-color-option" style="background:#F8BBD0" data-color="#F8BBD0"></div>
+                                
+                                <!-- Голубые пастельные -->
+                                <div class="pastel-color-option" style="background:#E3F2FD" data-color="#E3F2FD"></div>
+                                <div class="pastel-color-option" style="background:#E1F5FE" data-color="#E1F5FE"></div>
+                                <div class="pastel-color-option" style="background:#E0F7FA" data-color="#E0F7FA"></div>
+                                <div class="pastel-color-option" style="background:#B3E5FC" data-color="#B3E5FC"></div>
+                                
+                                <!-- Сиреневые пастельные -->
+                                <div class="pastel-color-option" style="background:#F3E5F5" data-color="#F3E5F5"></div>
+                                <div class="pastel-color-option" style="background:#EDE7F6" data-color="#EDE7F6"></div>
+                                <div class="pastel-color-option" style="background:#E8EAF6" data-color="#E8EAF6"></div>
+                                <div class="pastel-color-option" style="background:#D1C4E9" data-color="#D1C4E9"></div>
+                                
+                                <!-- Зелёные пастельные -->
+                                <div class="pastel-color-option" style="background:#E8F5E9" data-color="#E8F5E9"></div>
+                                <div class="pastel-color-option" style="background:#F1F8E9" data-color="#F1F8E9"></div>
+                                <div class="pastel-color-option" style="background:#F9FBE7" data-color="#F9FBE7"></div>
+                                <div class="pastel-color-option" style="background:#DCEDC8" data-color="#DCEDC8"></div>
+                                
+                                <!-- Жёлтые/персиковые пастельные -->
+                                <div class="pastel-color-option" style="background:#FFF8E1" data-color="#FFF8E1"></div>
+                                <div class="pastel-color-option" style="background:#FFF3E0" data-color="#FFF3E0"></div>
+                                <div class="pastel-color-option" style="background:#FFECB3" data-color="#FFECB3"></div>
+                                <div class="pastel-color-option" style="background:#FFE0B2" data-color="#FFE0B2"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Пользовательский цвет -->
+                        <div class="color-section" id="customColor" style="display: none;">
+                            <div class="custom-color-wrapper">
+                                <div class="custom-color-label">Выберите цвет:</div>
+                                <input type="color" id="customColorInput" value="#ffffff">
+                                <div id="customColorValue">#ffffff</div>
+                            </div>
+                        </div>
+                        
+                        <div class="slider-wrapper" style="margin-top:10px;">
+                            <div class="slider-label">
+                                <span>Прозрачн:</span>
+                                <span class="slider-value" id="opacityValue">0.25</span>
+                            </div>
+                            <input type="range" id="opacity" min="0.1" max="0.5" value="0.25" step="0.05">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Второй ряд: анимация и эффекты -->
+                <div class="controls-row">
+                    <div class="control-group">
+                        <div class="control-title">Анимация</div>
+                        <select id="animationType">
+                            <option value="float">Плавная</option>
+                            <option value="gentle">Лёгкая</option>
+                            <option value="none">Нет</option>
+                        </select>
+                        <div class="slider-wrapper" style="margin-top:10px;">
+                            <div class="slider-label">
+                                <span>Скорость:</span>
+                                <span class="slider-value" id="speedValue">0.8</span>
+                            </div>
+                            <input type="range" id="speed" min="0.1" max="2" value="0.8" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-title">Эффекты</div>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="blur" checked>
+                                <label for="blur">Размытие</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="interactive">
+                                <label for="interactive">Интерактив</label>
+                            </div>
+                        </div>
+                        
+                        <div class="control-title" style="margin-top:10px;">Пресеты</div>
+                        <div class="presets-grid">
+                            <button class="preset-btn" data-preset="lightFog">Лёгкая</button>
+                            <button class="preset-btn" data-preset="thickFog">Густая</button>
+                            <button class="preset-btn" data-preset="reset">Сброс</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Область превью -->
+            <div class="preview-area">
+                <canvas id="previewCanvas"></canvas>
+            </div>
+
+            <!-- Панель кода -->
+            <div class="code-panel">
+                <div class="code-header">
+                    <h3>Код для Genially (iframe)</h3>
+                    <button class="copy-btn" id="copyBtn">Копировать</button>
+                </div>
+                <div class="code-display" id="codeOutput">
+                    <!-- Код будет здесь -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="notification" id="notification">
+    <span>✅ Код скопирован!</span>
+</div>
+
+<script>
+class FogGenerator {
+    constructor() {
+        this.config = {
+            count: 8,
+            size: 120,
+            color: '#ffffff',
+            opacity: 0.25,
+            animationType: 'float',
+            speed: 0.8,
+            blur: true,
+            interactive: false
+        };
+
+        this.particles = [];
+        this.canvas = document.getElementById('previewCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.time = 0;
+        this.mouseX = 0;
+        this.mouseY = 0;
+        this.raf = null;
+
+        this.init();
+    }
+
+    init() {
+        this.resizeCanvas();
+        this.setupEventListeners();
+        this.createParticles();
+        this.generateCode();
+        this.animate();
+        
+        window.addEventListener('resize', () => this.resizeCanvas());
+    }
+
+    resizeCanvas() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.canvas.width = rect.width;
+        this.canvas.height = rect.height;
+        this.createParticles();
+    }
+
+    setupEventListeners() {
+        // Слайдеры
+        ['count', 'size', 'opacity', 'speed'].forEach(id => {
+            const el = document.getElementById(id);
+            const valueEl = document.getElementById(id + 'Value');
+            
+            el.addEventListener('input', (e) => {
+                const val = id === 'opacity' || id === 'speed' ? 
+                    parseFloat(e.target.value) : parseInt(e.target.value);
+                
+                this.config[id] = val;
+                valueEl.textContent = e.target.value;
+                
+                if (id === 'count' || id === 'size') {
+                    this.createParticles();
+                }
+                
+                this.generateCode();
+            });
+        });
+
+        // Вкладки цветов
+        document.querySelectorAll('.color-tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                const tabType = e.target.dataset.tab;
+                
+                // Обновляем активную вкладку
+                document.querySelectorAll('.color-tab').forEach(t => t.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                // Показываем нужную панель цветов
+                document.getElementById('basicColors').style.display = 'none';
+                document.getElementById('pastelColors').style.display = 'none';
+                document.getElementById('customColor').style.display = 'none';
+                
+                if (tabType === 'basic') {
+                    document.getElementById('basicColors').style.display = 'flex';
+                } else if (tabType === 'pastel') {
+                    document.getElementById('pastelColors').style.display = 'block';
+                } else if (tabType === 'custom') {
+                    document.getElementById('customColor').style.display = 'block';
+                }
+            });
+        });
+
+        // Основные цвета
+        document.querySelectorAll('.color-option').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                document.querySelectorAll('.color-option').forEach(o => o.classList.remove('active'));
+                e.target.classList.add('active');
+                this.config.color = e.target.dataset.color;
+                this.generateCode();
+            });
+        });
+
+        // Пастельные цвета
+        document.querySelectorAll('.pastel-color-option').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                document.querySelectorAll('.pastel-color-option').forEach(o => o.classList.remove('active'));
+                e.target.classList.add('active');
+                this.config.color = e.target.dataset.color;
+                
+                // Обновляем кастомный цвет
+                document.getElementById('customColorInput').value = this.config.color;
+                document.getElementById('customColorValue').textContent = this.config.color;
+                
+                this.generateCode();
+            });
+        });
+
+        // Кастомный цвет
+        const customColorInput = document.getElementById('customColorInput');
+        const customColorValue = document.getElementById('customColorValue');
+        
+        customColorInput.addEventListener('input', (e) => {
+            this.config.color = e.target.value;
+            customColorValue.textContent = e.target.value;
+            
+            // Обновляем активный цвет в пастельных
+            document.querySelectorAll('.pastel-color-option').forEach(o => o.classList.remove('active'));
+            
+            this.generateCode();
+        });
+
+        // Селект
+        document.getElementById('animationType').addEventListener('change', (e) => {
+            this.config.animationType = e.target.value;
+            this.generateCode();
+        });
+
+        // Чекбоксы
+        document.getElementById('blur').addEventListener('change', (e) => {
+            this.config.blur = e.target.checked;
+            this.generateCode();
+        });
+
+        document.getElementById('interactive').addEventListener('change', (e) => {
+            this.config.interactive = e.target.checked;
+            this.generateCode();
+        });
+
+        // Пресеты
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const preset = e.target.dataset.preset;
+                if (preset === 'lightFog') {
+                    this.config = {
+                        count: 6,
+                        size: 150,
+                        color: '#E3F2FD',
+                        opacity: 0.15,
+                        animationType: 'gentle',
+                        speed: 0.5,
+                        blur: true,
+                        interactive: false
+                    };
+                } else if (preset === 'thickFog') {
+                    this.config = {
+                        count: 12,
+                        size: 100,
+                        color: '#F3E5F5',
+                        opacity: 0.3,
+                        animationType: 'float',
+                        speed: 0.3,
+                        blur: true,
+                        interactive: false
+                    };
+                } else if (preset === 'reset') {
+                    this.config = {
+                        count: 8,
+                        size: 120,
+                        color: '#ffffff',
+                        opacity: 0.25,
+                        animationType: 'float',
+                        speed: 0.8,
+                        blur: true,
+                        interactive: false
+                    };
+                }
+                
+                this.updateUI();
+                this.createParticles();
+                this.generateCode();
+            });
+        });
+
+        // Копирование
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            this.copyCode();
+        });
+
+        // Мышь
+        this.canvas.addEventListener('mousemove', (e) => {
+            const rect = this.canvas.getBoundingClientRect();
+            this.mouseX = e.clientX - rect.left;
+            this.mouseY = e.clientY - rect.top;
+        });
+    }
+
+    updateUI() {
+        document.getElementById('count').value = this.config.count;
+        document.getElementById('countValue').textContent = this.config.count;
+        document.getElementById('size').value = this.config.size;
+        document.getElementById('sizeValue').textContent = this.config.size;
+        document.getElementById('opacity').value = this.config.opacity;
+        document.getElementById('opacityValue').textContent = this.config.opacity;
+        document.getElementById('speed').value = this.config.speed;
+        document.getElementById('speedValue').textContent = this.config.speed;
+        
+        // Обновляем цветовую палитру
+        document.querySelectorAll('.color-option').forEach(opt => {
+            opt.classList.remove('active');
+            if (opt.dataset.color === this.config.color) {
+                opt.classList.add('active');
+            }
+        });
+        
+        document.querySelectorAll('.pastel-color-option').forEach(opt => {
+            opt.classList.remove('active');
+            if (opt.dataset.color === this.config.color) {
+                opt.classList.add('active');
+            }
+        });
+        
+        // Обновляем кастомный цвет
+        document.getElementById('customColorInput').value = this.config.color;
+        document.getElementById('customColorValue').textContent = this.config.color;
+        
+        document.getElementById('animationType').value = this.config.animationType;
+        document.getElementById('blur').checked = this.config.blur;
+        document.getElementById('interactive').checked = this.config.interactive;
+    }
+
+    createParticles() {
+        this.particles = [];
+        for (let i = 0; i < this.config.count; i++) {
+            this.particles.push({
+                x: Math.random() * this.canvas.width,
+                y: Math.random() * this.canvas.height,
+                size: this.config.size * (0.5 + Math.random() * 0.5),
+                speed: (0.5 + Math.random() * 0.5),
+                angle: Math.random() * Math.PI * 2,
+                offset: Math.random() * 100
+            });
+        }
+    }
+
+    updateParticles() {
+        this.time += 0.016;
+        
+        this.particles.forEach(p => {
+            // Движение
+            if (this.config.animationType === 'float') {
+                p.x += Math.cos(this.time * 0.001 + p.angle) * this.config.speed * 0.5;
+                p.y += Math.sin(this.time * 0.001 + p.angle) * this.config.speed * 0.3;
+            } else if (this.config.animationType === 'gentle') {
+                p.x += Math.sin(this.time * 0.002 + p.offset) * this.config.speed * 0.2;
+                p.y += Math.cos(this.time * 0.002 + p.offset) * this.config.speed * 0.1;
+            }
+
+            // Интерактивность
+            if (this.config.interactive) {
+                const dx = p.x - this.mouseX;
+                const dy = p.y - this.mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 200) {
+                    p.x += (dx / dist) * 2;
+                    p.y += (dy / dist) * 2;
+                }
+            }
+
+            // Границы
+            if (p.x < -p.size) p.x = this.canvas.width + p.size;
+            if (p.x > this.canvas.width + p.size) p.x = -p.size;
+            if (p.y < -p.size) p.y = this.canvas.height + p.size;
+            if (p.y > this.canvas.height + p.size) p.y = -p.size;
+        });
+    }
+
+    drawParticles() {
+        // Полностью прозрачный фон
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        
+        // Цвет из hex в rgb
+        const color = this.hexToRgb(this.config.color);
+        
+        this.particles.forEach(p => {
+            // Создаём градиент для мягкой дымки
+            const gradient = this.ctx.createRadialGradient(
+                p.x, p.y, 0,
+                p.x, p.y, p.size
+            );
+            
+            gradient.addColorStop(0, `rgba(${color.r}, ${color.g}, ${color.b}, ${this.config.opacity})`);
+            gradient.addColorStop(0.7, `rgba(${color.r}, ${color.g}, ${color.b}, ${this.config.opacity * 0.5})`);
+            gradient.addColorStop(1, `rgba(${color.r}, ${color.g}, ${color.b}, 0)`);
+            
+            // Применяем размытие
+            if (this.config.blur) {
+                this.ctx.filter = 'blur(20px)';
+            }
+            
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            this.ctx.fillStyle = gradient;
+            this.ctx.fill();
+            
+            // Сбрасываем фильтр
+            this.ctx.filter = 'none';
+        });
+    }
+
+    animate() {
+        this.updateParticles();
+        this.drawParticles();
+        this.raf = requestAnimationFrame(() => this.animate());
+    }
+
+    hexToRgb(hex) {
+        // Удаляем # если есть
+        hex = hex.replace('#', '');
+        
+        // Если короткая запись цвета (например, #fff)
+        if (hex.length === 3) {
+            hex = hex.split('').map(c => c + c).join('');
+        }
+        
+        const result = /^([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        return result ? {
+            r: parseInt(result[1], 16),
+            g: parseInt(result[2], 16),
+            b: parseInt(result[3], 16)
+        } : { r: 255, g: 255, b: 255 };
+    }
+
+    generateCode() {
+        const config = this.config;
+        const rgb = this.hexToRgb(config.color);
+        
+        // Компактный код для iframe
+        const code = `<iframe srcdoc='<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;padding:0;overflow:hidden;background:transparent!important;}canvas{display:block;position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;}</style></head>
+<body><canvas id="fogCanvas"></canvas>
+<script>(function(){const canvas=document.getElementById("fogCanvas");const ctx=canvas.getContext("2d");let particles=[];let time=0;let mouseX=0,mouseY=0;const config=${JSON.stringify(config)};const color={r:${rgb.r},g:${rgb.g},b:${rgb.b}};function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;createParticles();}function createParticles(){particles=[];for(let i=0;i<config.count;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:config.size*(0.5+Math.random()*0.5),speed:0.5+Math.random()*0.5,angle:Math.random()*Math.PI*2,offset:Math.random()*100});}}function update(){time+=0.016;particles.forEach(p=>{if(config.animationType==="float"){p.x+=Math.cos(time*0.001+p.angle)*config.speed*0.5;p.y+=Math.sin(time*0.001+p.angle)*config.speed*0.3;}else if(config.animationType==="gentle"){p.x+=Math.sin(time*0.002+p.offset)*config.speed*0.2;p.y+=Math.cos(time*0.002+p.offset)*config.speed*0.1;}if(config.interactive){const dx=p.x-mouseX;const dy=p.y-mouseY;const dist=Math.sqrt(dx*dx+dy*dy);if(dist<200){p.x+=dx/dist*2;p.y+=dy/dist*2;}}if(p.x<-p.size)p.x=canvas.width+p.size;if(p.x>canvas.width+p.size)p.x=-p.size;if(p.y<-p.size)p.y=canvas.height+p.size;if(p.y>canvas.height+p.size)p.y=-p.size;});}function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{const gradient=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.size);gradient.addColorStop(0,"rgba("+color.r+","+color.g+","+color.b+","+config.opacity+")");gradient.addColorStop(0.7,"rgba("+color.r+","+color.g+","+color.b+","+(config.opacity*0.5)+")");gradient.addColorStop(1,"rgba("+color.r+","+color.g+","+color.b+",0)");if(config.blur)ctx.filter="blur(20px)";ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fillStyle=gradient;ctx.fill();ctx.filter="none";});}function animate(){update();draw();requestAnimationFrame(animate);}resize();animate();window.addEventListener("resize",resize);if(config.interactive){canvas.addEventListener("mousemove",function(e){const rect=canvas.getBoundingClientRect();mouseX=e.clientX-rect.left;mouseY=e.clientY-rect.top;});}})();<\/script>
+</body></html>'></iframe>`;
+
+        document.getElementById('codeOutput').textContent = code;
+    }
+
+    copyCode() {
+        const code = document.getElementById('codeOutput').textContent;
+        const textarea = document.createElement('textarea');
+        textarea.value = code;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        
+        this.showNotification();
+    }
+
+    showNotification() {
+        const notif = document.getElementById('notification');
+        notif.style.display = 'flex';
+        setTimeout(() => {
+            notif.style.display = 'none';
+        }, 2000);
+    }
+}
+
+// Инициализация
+document.addEventListener('DOMContentLoaded', () => {
+    new FogGenerator();
+});
+</script>
+</div>
